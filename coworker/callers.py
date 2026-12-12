@@ -9,7 +9,7 @@ from collections.abc import Mapping
 _CALLER_MARKERS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("cursor", ("CURSOR_AGENT", "CURSOR_INVOKED_AS")),
     ("codex", ("CODEX_HOME",)),
-    ("opencode", ("OPENCODE_CONFIG_DIR",)),
+    ("opencode", ("OPENCODE_CONFIG_DIR", "OPENCODE")),
     ("claude", ("CLAUDECODE",)),
 )
 

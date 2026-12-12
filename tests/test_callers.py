@@ -4,7 +4,7 @@ import pytest
 
 from coworker.callers import identify_caller, is_caller_allowed
 
-MARKERS = ("CLAUDECODE", "CURSOR_AGENT", "CURSOR_INVOKED_AS", "CODEX_HOME", "OPENCODE_CONFIG_DIR")
+MARKERS = ("CLAUDECODE", "CURSOR_AGENT", "CURSOR_INVOKED_AS", "CODEX_HOME", "OPENCODE_CONFIG_DIR", "OPENCODE")
 
 
 @pytest.fixture
@@ -20,6 +20,7 @@ def clean_caller_env(monkeypatch):
         ("CURSOR_AGENT", "1", "cursor"),
         ("CODEX_HOME", "/tmp/codex", "codex"),
         ("OPENCODE_CONFIG_DIR", "/tmp/opencode", "opencode"),
+        ("OPENCODE", "1", "opencode"),
     ],
 )
 def test_each_marker_resolves_to_host(clean_caller_env, monkeypatch, marker, value, expected_host):
