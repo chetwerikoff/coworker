@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file. Format follows 
 - **Caller allowlist gate for `ask` and `write`.** Optional `callers.yaml` policy restricts CLI use to approved host runtimes and can deny selected Cursor models; `COWORKER_HOST=host:model` provides an authoritative caller stamp. Missing policy keeps the gate disabled.
 - **OpenCode effort variant.** The `opencode_cli` transport accepts an optional `cli_variant` provider key and forwards it as `opencode run --variant`, so the reasoning effort is pinned in configuration instead of left to the model default.
 
+### Fixed
+
+- **Detached OpenCode calls no longer resolve to `unknown`.** A `coworker` call started by OpenCode with `nohup ... &` is reparented to init before it walks its ancestry, so the `opencode` ancestor is gone and the allowlist gate refused it as `unknown`. The `OPENCODE` variable, which OpenCode sets in its tool shells, is now an OpenCode environment marker next to `OPENCODE_CONFIG_DIR`.
+
 ### Changed
 
 - **`ask` corpus lines are numbered.** Each file in the `ask` corpus is sent as `<file path='…' lines='numbered'>` with every line prefixed `N| `. Models previously had no line numbers to read and guessed `file:line` citations; they can now copy them. `write` reference files are unchanged.

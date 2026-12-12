@@ -62,7 +62,9 @@ configuration markers into the environment.
 
 On non-Linux platforms or when ancestry finds no known agent, detection falls
 back to environment markers: `CLAUDECODE`, `CURSOR_AGENT`/`CURSOR_INVOKED_AS`,
-`CODEX_HOME`, and `OPENCODE_CONFIG_DIR`.
+`CODEX_HOME`, and `OPENCODE_CONFIG_DIR`/`OPENCODE`.
+`OPENCODE=1` is set by OpenCode in its tool shells, so a call detached from
+the agent (`nohup ... &`, reparented to init) still resolves to `opencode`.
 
 **Important:** `CODEX_HOME` and `OPENCODE_CONFIG_DIR` are unreliable as host
 identity signals because Orca (and similar supervisors) provision them for all
